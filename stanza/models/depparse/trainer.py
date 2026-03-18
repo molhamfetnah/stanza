@@ -149,6 +149,8 @@ class Trainer(BaseTrainer, ABC):
                                                    bert_weight_decay=training_stage.bert_weight_decay,
                                                    is_peft=args.get('use_peft', False),
                                                    bert_finetune_layers=args.get('bert_finetune_layers', None))
+        # the model can use this to decide whether or not to detach the transformer
+        args['current_bert_finetuning'] = 'bert_optimizer' in self.optimizer
         self.scheduler = {}
         # TODO: combine the warmup and bert-specific optimizer options
         # then include those in the TrainingStage
